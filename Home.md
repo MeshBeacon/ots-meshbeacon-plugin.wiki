@@ -1,4 +1,4 @@
-# ots-meshbeacon-bridge
+# ots-meshbeacon-plugin
 
 An [OpenTAKServer](https://github.com/brian7704/OpenTAKServer) plugin that bridges [MeshBeacon](https://github.com/MeshBeacon/meshbeacon) Duck telemetry into OpenTAKServer as CoT events, and relays operator commands back to the mesh — all over an encrypted, authenticated MQTT link. It runs **inside** OpenTAKServer's own process (as an OTS plugin), not as a separate standalone service.
 
