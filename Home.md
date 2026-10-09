@@ -20,6 +20,6 @@ MeshBeacon ships two independent, mutually-exclusive-in-purpose ways to get Duck
 | Encryption | None | X25519 ECDH → HKDF-SHA256 → ChaCha20-Poly1305 IETF, per-message AEAD |
 | Commands back to mesh | No (one-way, telemetry only) | Yes, via `/api/meshbeacon/command` |
 | SOS handling | N/A (position only) | `<emergency>` alert/cancel, wired into OTS's Alerts table |
-| Chat | N/A | Genuine field-device messages become real ATAK GeoChat entries |
+| Chat | N/A | Genuine field-device messages become real ATAK GeoChat entries; operator replies (1:1 DM, or `@duck_id` in "All Chat Rooms" for clients like iTAK where private DMs don't transmit) are relayed back to the mesh |
 
 See MeshBeacon's [OpenTAK Bridge](https://github.com/MeshBeacon/meshbeacon/wiki/OpenTAK-Bridge) wiki page for the matching server-side (MeshBeacon) setup and configuration reference.

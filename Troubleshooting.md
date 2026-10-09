@@ -23,3 +23,11 @@ Check `GET /api/meshbeacon/info`'s `configured`/`connected` fields first:
 ## Plugin "About" tab is blank in the OTS UI
 
 `load_metadata()` deliberately fills every key the OTS UI's About tab reads (`author`, `license`, `project_url`, etc.) with an empty value when real package metadata isn't available, rather than omitting them. The UI's own unguarded array iteration over some of these fields (e.g. `project_url.forEach(...)`) throws and blanks the whole page if a key is missing entirely — only the `?.` on the top-level `about` object is guarded, not the rest of the chain. If this ever regresses, check that every key `load_metadata()` sets is still present in the returned dict, even as `""`/`[]`.
+
+## iTAK's private 1:1 chat doesn't actually transmit
+
+An operator reply typed into a direct/private chat with a Duck's contact in iTAK shows as "sent" in iTAK's own local chat UI, but no GeoChat CoT ever reaches OTS at all — confirmed by tailing OTS's raw `eud_handler_ssl.log`/`eud_handler_tcp.log` (which log every byte received, before any parsing) across a private-DM send and finding only the client's routine position pings (`a-f-G-U-C`), never a `b-t-f` event. Broadcasts to "All Chat Rooms" from the same iTAK client transmit reliably. This is a client-side iTAK limitation — nothing server-side (OTS core, this plugin, or MeshBeacon) ever receives the message, so there's no bridge-side bug to fix.
+
+To confirm whether this is specific to iTAK (vs. a general private-chat issue), try a 1:1 DM between two real human ATAK/WinTAK/iTAK users with no Duck involved; if that also silently fails to transmit, it's a more general TAK-client issue rather than something specific to how this plugin represents a Duck as an EUD.
+
+As a workaround, `_on_geochat_message()` also relays a broadcast message in "All Chat Rooms" that starts with `@<duck_id>` (see [Architecture](Architecture), step 7) — this doesn't depend on iTAK's private-chat transmission path at all, since broadcasts are confirmed to transmit reliably.
